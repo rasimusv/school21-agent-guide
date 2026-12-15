@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>День 1. GigaCowork · Помощник по заданию</title>
+  <meta name="description" content="Задание Школы 21 по GigaCowork. Старт, шесть заданий, два бонуса, исходные материалы и подготовка к проверке.">
+  <meta name="theme-color" content="#1c2431">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #1c2431;
+      --ink: #1f2836;
+      --secondary: #515c70;
+      --bg: #ebecf4;
+      --paper: #fff;
+      --line: #d7dbe6;
+      --mint: #3ce698;
+      --deep-mint: #005841;
+      --soft-mint: #e9faf4;
+      --link: #005980;
+      --radius: .875rem;
+      --rail: 13.5rem;
+      --page: 73rem;
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-block-start: 1.25rem; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--font); }
+    a { color: var(--link); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid #007b66; outline-offset: 3px; }
+    h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.18; }
+    button, summary { cursor: pointer; }
+    .wrap { width: min(100% - 2rem, var(--page)); margin-inline: auto; }
+    .skip { position: absolute; z-index: 3; top: .5rem; left: .5rem; padding: .6rem 1rem; border-radius: .5rem; background: var(--paper); transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .hero { overflow: clip; background: var(--navy); color: var(--paper); }
+    .mast { min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-bottom: 1px solid #465262; }
+    .identity { flex-shrink: 0; white-space: nowrap; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; font-size: .94rem; font-weight: 720; }
+    .identity .context { color: #b7c2d0; font-weight: 540; }
+    .mast-links { display: flex; align-items: center; gap: .45rem .95rem; flex-wrap: wrap; justify-content: flex-end; }
+    .mast-origin-platform { margin-inline-start: .25em; }
+    .mast a { display: inline-flex; align-items: center; min-height: 44px; color: #edf4fa; font-size: .9rem; white-space: nowrap; }
+    .hero-inner { display: grid; gap: 1.25rem; align-items: center; min-height: 17rem; padding-block: 2rem 2.4rem; }
+    .hero-copy { min-width: 0; max-width: 46rem; }
+    .eyebrow { color: #7ff4bf; font-size: .94rem; font-weight: 720; margin-bottom: .65rem; }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); max-width: 21ch; font-weight: 790; letter-spacing: -.055em; }
+    .lead { max-width: 53ch; margin-top: .9rem; color: #dbe3ec; font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: 1.25rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 46px; border: 0; border-radius: .55rem; background: var(--mint); color: #092d23; padding: .55rem 1rem; font: 700 1rem/1.3 var(--font); text-decoration: none; }
+    .button:hover { background: #7bf0b7; }
+    .hero .button:focus-visible { outline-color: #b9fbe1; }
+    .hero-actions .secondary-link { color: #e0eaf4; min-height: 44px; display: inline-flex; align-items: center; font-weight: 620; }
+    .hero-art, .section-art { margin-inline: 0; margin-block-end: 0; }
+    .hero-art { margin-block-start: 0; max-width: 38rem; }
+    .hero-art img, .section-art img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+    .hero-art img { border: 1px solid #465262; }
+    .section-art { width: min(100%, 16rem); }
+    .section-art img { border: 1px solid var(--line); }
+
+    .layout { display: grid; gap: 1rem; padding-block: 1rem 2.75rem; }
+    .rail { display: flex; flex-wrap: wrap; gap: .25rem .4rem; align-self: start; padding: .2rem 0 .4rem; }
+    .rail a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .65rem; border-radius: .45rem; color: var(--ink); text-decoration: none; font-weight: 675; }
+    .rail a:hover { background: var(--paper); }
+    .flow { min-width: 0; }
+    .section + .section { margin-top: 2rem; }
+    .section-title { margin-bottom: .75rem; font-size: clamp(1.38rem, 3vw, 1.85rem); font-weight: 780; letter-spacing: -.035em; }
+    .cards { display: grid; gap: .55rem; }
+
+    details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .card[open] { border-color: #8dafaa; }
+    summary { display: flex; align-items: center; gap: .75rem; min-height: 55px; padding: .66rem .85rem; list-style: none; line-height: 1.28; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; width: .56rem; height: .56rem; flex: 0 0 .56rem; margin-inline: auto .16rem; transform: translateY(-.1rem) rotate(45deg); border-right: 2px solid #3c5262; border-bottom: 2px solid #3c5262; }
+    details[open] > summary::after { transform: translateY(.15rem) rotate(225deg); }
+    summary:focus-visible { outline-offset: -3px; }
+    .card > summary { min-height: 65px; font-size: 1.05rem; font-weight: 740; border-radius: calc(var(--radius) - 1px); }
+    .card > summary:hover, .card[open] > summary { background: #f0f8f6; }
+    .card[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .label { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; min-height: 2rem; border-radius: .4rem; background: #e9edf4; color: #3c4656; padding: .16rem .45rem; font-size: .83rem; font-weight: 740; font-variant-numeric: tabular-nums; }
+    .card[open] > summary .label { background: var(--deep-mint); color: var(--paper); }
+    .badge { flex: 0 0 auto; color: var(--secondary); font-size: .84rem; font-weight: 570; }
+    .body { padding: .95rem .9rem 1.05rem; }
+    .body > * + * { margin-top: .85rem; }
+    .body p, .body li, .body dd { max-width: 75ch; }
+    .body ul, .body ol { padding-inline-start: 1.3rem; }
+    .body li + li { margin-top: .37rem; }
+    .body li::marker { color: var(--deep-mint); font-weight: 700; }
+    .result { padding: .64rem .8rem; border-left: 3px solid #07996f; border-radius: 0 .45rem .45rem 0; background: var(--soft-mint); }
+    .result strong { color: var(--deep-mint); }
+    .detail { background: #f8f9fc; border-radius: .6rem; }
+    .detail > summary { min-height: 45px; font-weight: 680; }
+    .detail > summary:hover { background: #eef2f8; border-radius: .6rem; }
+    .detail-body { padding: .1rem .85rem .8rem; }
+    .detail-body > * + * { margin-top: .6rem; }
+    .detail + .detail { margin-top: .45rem; }
+    .source-figure { margin: 0; }
+    .source-figure + .source-figure { margin-top: .9rem; }
+    .source-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .45rem; }
+    .source-figure figcaption { margin-top: .3rem; }
+    .template { border-left: 3px solid #8dadba; background: var(--paper); margin: 0; padding: .55rem .75rem; white-space: pre-wrap; font: inherit; }
+    .contrast { padding: .75rem .85rem; background: #f0f3f8; border: 1px solid var(--line); border-radius: .65rem; }
+    .contrast dt { font-weight: 720; }
+    .contrast dd + dt { margin-top: .6rem; }
+    .next { display: inline-flex; padding: .4rem .65rem; justify-content: center; align-items: center; min-height: 44px; border: 1px solid #aebac9; border-radius: .45rem; text-decoration: none; font-size: .94rem; font-weight: 690; }
+    .next:hover { background: var(--soft-mint); }
+    code { border-radius: .25rem; background: #eaf0f6; color: #344356; padding: .08rem .3rem; font-size: .95em; overflow-wrap: anywhere; }
+    .small { font-size: .93rem; color: var(--secondary); }
+    footer { border-top: 1px solid var(--line); padding-block: 1.1rem 1.5rem; color: var(--secondary); font-size: .94rem; }
+
+    @media (max-width: 30rem) {
+      .identity .context, .mast-origin-platform, .badge { display: none; }
+      .hero-art img { max-height: 11rem; object-fit: cover; object-position: center 54%; }
+    }
+    @media (min-width: 53rem) {
+      .wrap { width: min(100% - 4.5rem, var(--page)); }
+      .hero-inner { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3.5rem); min-height: 19rem; padding-block: 2.45rem 2.8rem; }
+      .layout { grid-template-columns: var(--rail) minmax(0, 1fr); gap: 1.9rem; padding-block-start: 1.8rem; }
+      .rail { position: sticky; top: 1rem; display: grid; gap: .2rem; padding-top: .1rem; }
+      .rail a { margin-inline-end: .6rem; }
+      .section + .section { margin-top: 2.25rem; }
+      .card > summary { padding-inline: 1rem; }
+      .body { padding-inline: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к заданию</a>
+  <header class="hero">
+    <div class="mast wrap">
+      <div class="identity">Школа 21 <span class="context">/ ГигаАкадемия</span></div>
+      <div class="mast-links">
+        <a href="gigacowork-zadanie.pdf">Скачать PDF</a>
+        <a href="https://platform.21-school.ru/project/73743/task" aria-label="Оригинал задания на платформе">Оригинал<span class="mast-origin-platform"> на платформе</span></a>
+      </div>
+    </div>
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">День 1 · GigaCowork</p>
+        <h1>Эффективный промптинг и создание ИИ-агента</h1>
+        <p class="lead">Собери агента для одной рабочей роли. Научи его решать три связанные подзадачи, отвечать по документам и запускать повторяющуюся работу короткой командой.</p>
+        <div class="hero-actions">
+          <a class="button" href="#before">Начать проект</a>
+          <a class="secondary-link" href="#submit">Что сдавать</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/agent-hero.jpg" width="1536" height="1024" alt="Модуль ИИ-агента, к которому подключены три навыка и стопка документов" fetchpriority="high">
+      </figure>
+    </div>
+  </header>
+
+  <main class="layout wrap" id="content">
+    <nav class="rail" aria-label="Разделы проекта">
+      <a href="#preparation">Старт и материалы</a>
+      <a href="#practice">Задания 1–6</a>
+      <a href="#bonus">Бонусы 7–8</a>
+      <a href="#review">Сдача и проверка</a>
+    </nav>
+
+    <div class="flow">
+      <section class="section" id="preparation" aria-labelledby="preparation-title">
+        <h2 class="section-title" id="preparation-title">Старт и материалы</h2>
+        <div class="cards">
+          <details class="card" name="project" id="before">
+            <summary><span class="label">До старта</span> Подготовь доступ и материалы</summary>
+            <div class="body">
+              <ol>
+                <li>Заполни <a href="https://opros.so/ByAYd">опрос перед стартом</a>.</li>
+                <li>Проверь доступ к Яндекс Почте, выданной «Школой 21», и найди приглашение от GigaCowork.</li>
+                <li>Подготовь материалы выбранного варианта и отдельный файл или заметку для промптов и результатов проверок.</li>
+              </ol>
+              <figure class="section-art"><img src="assets/agent-start.jpg" width="1536" height="1024" alt="Две стопки документов и конверт в рабочем лотке" loading="lazy"></figure>
+              <details class="detail">
+                <summary>Какие данные можно загружать</summary>
+                <div class="detail-body">
+                  <p>Используй учебные материалы или документы, обработку которых разрешили. Для придуманных кейсов бери вымышленные данные. Из реальных примеров убери персональные данные, сведения о клиентах, сотрудниках и партнёрах и другую закрытую информацию.</p>
+                  <p>Храни пароли и ключи отдельно от запросов, документов и диалогов. Пароль приложения для почты вводи только в форме авторизации интеграции.</p>
+                </div>
+              </details>
+              <details class="detail">
+                <summary>Как устроен GigaCowork</summary>
+                <div class="detail-body">
+                  <dl class="contrast">
+                    <dt>Пространство</dt><dd>Объединяет задачи, документы, навыки, команды и агентов одного проекта.</dd>
+                    <dt>Задача и промпт</dt><dd>Задача — отдельный диалог. Промпт задаёт роль, действие, формат, контекст и ограничения. Новая задача начинается без прошлой переписки.</dd>
+                    <dt>Навык и агент</dt><dd>Навык хранит алгоритм отдельного типа задач и условие применения. Агент объединяет инструкцию, навыки и доступные инструменты.</dd>
+                    <dt>Документы, команды и интеграции</dt><dd>Документы образуют общую базу знаний пространства. Команда запускает сохранённый запрос через <code>/имя</code>. Интеграции связывают агента с внешними сервисами.</dd>
+                  </dl>
+                  <p>Участники видят свои задачи и свои интеграции. В пространстве доступны добавленные туда навыки и агенты, документы, личные команды и команды пространства.</p>
+                </div>
+              </details>
+              <a class="next" href="#choice">Выбрать вариант</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="choice">
+            <summary><span class="label">Вариант</span> Выбери свой или готовый кейс</summary>
+            <div class="body">
+              <p>Оба варианта проходят одни и те же задания и проверки. В заданиях 1–4 сохраняй одну роль и её три подзадачи. В задании 5 подключишь базу знаний, в задании 6 создашь команду.</p>
+              <details class="detail" name="options">
+                <summary>Вариант 1. Своя задача</summary>
+                <div class="detail-body">
+                  <p>Возьми повторяющуюся рабочую задачу или придумай учебную. Подготовь роль агента, три связанные подзадачи, входные данные для каждой, 3–4 связанных документа для базы знаний и проверочные запросы с критериями ответа.</p>
+                  <p class="small">Примеры из задания: проверка документов, итоги встреч, подготовка отчётов, обработка обращений, ответы по инструкциям.</p>
+                </div>
+              </details>
+              <details class="detail" name="options">
+                <summary>Вариант 2. Готовые учебные материалы</summary>
+                <div class="detail-body">
+                  <p>Возьми готовую роль, кейсы и документы. Промпты, алгоритмы, навыки, агента и команду собери самостоятельно по заданиям.</p>
+                  <p><a href="https://disk.360.yandex.ru/i/KUEVG_vm0O50BQ">Роль и подзадачи</a> · <a href="https://disk.360.yandex.ru/d/M-t_uTEGgh1dGw">Кейсы для заданий 1–3</a> · <a href="https://disk.360.yandex.ru/d/NRNHdA3cF3esAQ">База знаний</a> · <a href="https://disk.360.yandex.ru/i/PKOocPk_rxyAqQ">Вопросы задания 5</a></p>
+                  <details class="detail">
+                    <summary>Три подзадачи помощника администратора проектов</summary>
+                    <div class="detail-body">
+                      <ul>
+                        <li><strong>Коммерческое предложение.</strong> По файлу КП разбери состав и цену, найди невыгодные условия, подготовь вопросы поставщику.</li>
+                        <li><strong>Кандидат и вакансия.</strong> По резюме и вакансии оцени соответствие, выяви риски и предложи вопросы для интервью.</li>
+                        <li><strong>Договор.</strong> По договору найди рискованные для своей стороны пункты и предложи изменения.</li>
+                      </ul>
+                      <p>Названия компаний в кейсах вымышлены. Заключение готовит помощник, решение принимает руководитель.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <a class="next" href="#start">Перейти к стартовому заданию</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="start">
+            <summary><span class="label">Старт</span> Познакомься с GigaCowork</summary>
+            <div class="body">
+              <ol>
+                <li>Открой выданную Яндекс Почту и перейди по ссылке из приглашения GigaCowork. Зарегистрируйся под своим именем и войди.</li>
+                <li>В разделе задач открой новую задачу и отправь промпт из блока ниже.</li>
+                <li>Выбери 3–5 полезных способов работы и запиши по одному примеру задачи для каждого. Проверь доступность функций в своём аккаунте.</li>
+                <li>Выбери вариант проекта и предварительный кейс для агента.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Доступ к сервису, 3–5 возможностей с примерами, выбранный вариант и кейс.</p>
+              <details class="detail">
+                <summary>Стартовый промпт</summary>
+                <div class="detail-body">
+                  <blockquote class="template">Я впервые работаю в GigaCowork. Кратко расскажи, чем ты можешь помочь мне в рабочих задачах. Отдельно приведи примеры работы с текстами, файлами, поиском информации, навыками, командами и интеграциями. Пока только объясни возможности.</blockquote>
+                </div>
+              </details>
+              <details class="detail">
+                <summary>Если вход не получается</summary>
+                <div class="detail-body"><p>Проверь «Спам» и «Рассылки» и убедись, что используешь почту, на которую пришло приглашение. Если ссылка устарела, обратись к команде сопровождения «Школы 21».</p></div>
+              </details>
+              <details class="detail">
+                <summary>Как выглядит вход в GigaCowork</summary>
+                <div class="detail-body">
+                  <figure class="source-figure">
+                    <a href="assets/original/login.png" target="_blank" rel="noopener" aria-label="Увеличить. Форма входа в GigaCowork"><img src="assets/original/login.png" width="1874" height="813" alt="Форма входа в GigaCowork" loading="lazy"></a>
+                    <figcaption class="small">Форма входа в GigaCowork · Проект 1, стр. 7</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <a class="next" href="#step-1">Задание 1</a>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="practice" aria-labelledby="practice-title">
+        <h2 class="section-title" id="practice-title">Задания 1–6</h2>
+        <div class="cards">
+          <details class="card" name="project" id="step-1">
+            <summary><span class="label">01</span> Создай пространство и собери первый промпт</summary>
+            <div class="body">
+              <ol>
+                <li>Создай отдельное <a href="https://21-school.cowork.ru/">пространство GigaCowork</a>. Назови его по кейсу. Опиши роль и три подзадачи. Для каждой укажи вход, действие и результат.</li>
+                <li>Выбери одну подзадачу. Напиши промпт из пяти частей: роль, задача, формат, контекст и ограничения. В новой задаче отправь промпт с нужными файлами. Сохрани промпт и ответ.</li>
+                <li>Во второй новой задаче отправь тот же промпт с теми же файлами. Сравни структуру, анализ, факты и объём ответов. Дословное совпадение не требуется.</li>
+                <li>В третьей новой задаче снова отправь промпт и документ. После ответа спроси о факте, которого в документе нет. Модель должна сообщить, что данных недостаточно.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Пространство, роль с тремя подзадачами, промпт из пяти частей, два сопоставимых ответа и проверка на нехватку данных.</p>
+              <details class="detail">
+                <summary>Каркас промпта и материалы</summary>
+                <div class="detail-body">
+                  <pre class="template">Роль и экспертиза: &lt;кто выполняет работу&gt;.
+Подзадачи: &lt;тип 1, тип 2, тип 3&gt;.
+Задача сейчас: &lt;действие над входными данными&gt;.
+Формат: &lt;структура, объём, обязательные разделы&gt;.
+Контекст: &lt;для кого результат, условия и приоритеты&gt;.
+Ограничения: &lt;правила, источники и действия при нехватке данных&gt;.
+Сообщай об отсутствующих фактах прямо.</pre>
+                  <p>Для сопоставления кандидата с вакансией приложи оба файла. <a href="https://disk.360.yandex.ru/i/KUEVG_vm0O50BQ">Роль и подзадачи</a> · <a href="https://disk.360.yandex.ru/d/M-t_uTEGgh1dGw">Кейсы 1–3</a></p>
+                </div>
+              </details>
+              <details class="detail">
+                <summary>Если ответы сильно расходятся</summary>
+                <div class="detail-body"><p>Запускай сравнение в новых задачах с одинаковыми вводными. Уточни обязательные разделы, порядок, критерии качества и ограничения. Замени общие указания конкретными действиями и проверь, что материалов достаточно.</p></div>
+              </details>
+              <details class="detail">
+                <summary>Где создать пространство</summary>
+                <div class="detail-body">
+                  <figure class="source-figure">
+                    <a href="assets/original/workspace-button.png" target="_blank" rel="noopener" aria-label="Увеличить. Кнопка «Создать пространство»"><img src="assets/original/workspace-button.png" width="2070" height="650" alt="Кнопка «Создать пространство»" loading="lazy"></a>
+                    <figcaption class="small">Кнопка «Создать пространство» · Проект 1, стр. 10</figcaption>
+                  </figure>
+                  <figure class="source-figure">
+                    <a href="assets/original/workspace-form.png" target="_blank" rel="noopener" aria-label="Увеличить. Форма создания пространства"><img src="assets/original/workspace-form.png" width="2070" height="650" alt="Форма создания пространства" loading="lazy"></a>
+                    <figcaption class="small">Форма создания пространства · Проект 1, стр. 10</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <a class="next" href="#step-2">Задание 2</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="step-2">
+            <summary><span class="label">02</span> Пропиши алгоритмы для трёх подзадач</summary>
+            <div class="body">
+              <ol>
+                <li>Возьми промпт из задания 1. Для каждой из трёх подзадач опиши отдельное условие применения, алгоритм из 4–7 действий и формат результата. Проверь, что условия различаются.</li>
+                <li>Добавь три алгоритма в общий промпт. Укажи, что при неоднозначном запросе модель сначала задаёт уточняющий вопрос.</li>
+                <li>Подготовь по одному тесту на подзадачу. Запусти каждый в отдельной новой задаче. Отправляй полный промпт, указывай нужное действие и прикладывай подходящие входные данные.</li>
+                <li>Сверь действия и формат ответа с алгоритмом. Если модель смешивает сценарии, уточни условия и повтори тест.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Один промпт с тремя алгоритмами по 4–7 шагов. Для каждого есть условие, формат и отдельный тест.</p>
+              <details class="detail">
+                <summary>Шаблон алгоритма</summary>
+                <div class="detail-body">
+                  <pre class="template">Если &lt;признак нужной подзадачи&gt;, выполни:
+1. &lt;проверяемое действие&gt;.
+2. &lt;следующее действие&gt;.
+3–7. &lt;действия по порядку&gt;.
+Формат результата: &lt;поля и требования&gt;.</pre>
+                  <p>Признаком могут быть тип документа, цель или ожидаемый ответ. Для учебного решения возьми файлы выбранного примера из <a href="https://disk.360.yandex.ru/d/M-t_uTEGgh1dGw">кейсов 1–3</a>.</p>
+                </div>
+              </details>
+              <a class="next" href="#step-3">Задание 3</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="step-3">
+            <summary><span class="label">03</span> Вынеси алгоритмы в навыки</summary>
+            <div class="body">
+              <ol>
+                <li>В пространстве открой «Навыки», нажми «Добавить навык» и выбери «Написать инструкцию навыка». Создай по одному навыку на каждую подзадачу.</li>
+                <li>Для каждого введи короткое имя, условие в поле «Когда применять» и полный алгоритм с форматом результата в поле «Инструкции». Проверь, что условия не пересекаются.</li>
+                <li>Убери подробные алгоритмы из промпта задания 2. Сохрани роль, три подзадачи, текущее действие, общие требования к формату, контекст и ограничения.</li>
+                <li>Проверь сокращённый промпт по всем трём подзадачам в новых задачах на тех же материалах, что в задании 2. Сравни части анализа, факты и формат.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Три личных навыка с условиями применения и три теста сокращённого промпта.</p>
+              <details class="detail">
+                <summary>Если навык не применяется</summary>
+                <div class="detail-body"><p>Проверь, что навык находится в текущем пространстве, условие достаточно точное, а инструкция содержит полный алгоритм. Явно назови навык в тестовом запросе.</p></div>
+              </details>
+              <details class="detail">
+                <summary>Где открыть навыки и что заполнить</summary>
+                <div class="detail-body">
+                  <figure class="source-figure">
+                    <a href="assets/original/skills-navigation.png" target="_blank" rel="noopener" aria-label="Увеличить. Раздел «Навыки» в боковом меню"><img src="assets/original/skills-navigation.png" width="2000" height="1066" alt="Раздел «Навыки» в боковом меню" loading="lazy"></a>
+                    <figcaption class="small">Раздел «Навыки» в боковом меню · Проект 1, стр. 17</figcaption>
+                  </figure>
+                  <figure class="source-figure">
+                    <a href="assets/original/skill-form.png" target="_blank" rel="noopener" aria-label="Увеличить. Поля нового навыка"><img src="assets/original/skill-form.png" width="1590" height="691" alt="Поля нового навыка" loading="lazy"></a>
+                    <figcaption class="small">Поля нового навыка · Проект 1, стр. 17</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <a class="next" href="#step-4">Задание 4</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="step-4">
+            <summary><span class="label">04</span> Создай и протестируй агента</summary>
+            <div class="body">
+              <ol>
+                <li>В разделе «Агенты» создай агента. Заполни название, описание и постоянную инструкцию на основе сокращённого промпта. Разовое поручение отправляй отдельно.</li>
+                <li>Подключи три личных навыка и два системных: «Знания пространства» и «Полнотекстовый поиск». Сохрани агента.</li>
+                <li>В тестовой панели приложи материал одной подзадачи и дай короткий запрос. Проверь выбор алгоритма и формат ответа. Затем задай ещё два рабочих вопроса по материалу.</li>
+                <li>Зафиксируй удачные ответы и что нужно уточнить. При необходимости обнови правила, сохрани и проверь в новой задаче.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Агент с тремя личными и двумя системными навыками выполняет подзадачу по короткому запросу.</p>
+              <figure class="section-art"><img src="assets/agent-assembly.jpg" width="1536" height="1024" alt="Три зелёных модуля собираются вокруг центрального блока" loading="lazy"></figure>
+              <details class="detail">
+                <summary>Что оставить в постоянной инструкции</summary>
+                <div class="detail-body"><p>Роль, три типа задач, общие требования к результату, постоянный контекст, ограничения и правило работы при нехватке данных.</p><p>Чтобы вызвать агента, нажми «Использовать» на его карточке или выбери его после ввода <code>@</code> в новой задаче. Если ответ выглядит как у обычного чата, проверь выбор агента, сохранение инструкции, список навыков и чёткость границ роли.</p></div>
+              </details>
+              <a class="next" href="#step-5">Задание 5</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="step-5">
+            <summary><span class="label">05</span> Подключи документы пространства</summary>
+            <div class="body">
+              <ol>
+                <li>Для своего кейса подбери 3–4 связанных файла с конкретными фактами. Для учебного используй все четыре файла из <a href="https://disk.360.yandex.ru/d/NRNHdA3cF3esAQ">готовой базы знаний</a>. Проверь содержание и загрузи файлы во вкладку «Документы».</li>
+                <li>Проверь два системных навыка. Дополни инструкцию: сначала искать в документах пространства, по возможности называть документ и раздел и прямо сообщать, если ответа в базе нет. Сохрани.</li>
+                <li>Подготовь пять проверочных вопросов и найди ответы в самих документах. Для учебного кейса используй <a href="https://disk.360.yandex.ru/i/PKOocPk_rxyAqQ">пять вопросов из файла задания</a> без изменения формулировок.</li>
+                <li>В новой задаче с агентом задай все пять вопросов без повторного прикрепления файлов. Сверь ответы с документами. Шестым задай вопрос о факте, которого в них точно нет.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Загружена база знаний. Проверены пять ответов по документам и реакция на вопрос вне базы.</p>
+              <details class="detail">
+                <summary>Четыре учебных документа</summary>
+                <div class="detail-body"><ul><li>Регламент внутренних процессов.</li><li>Справочник отделов и сервисов.</li><li>Политика компенсаций и льгот.</li><li>Лимиты командировочных расходов.</li></ul></div>
+              </details>
+              <details class="detail">
+                <summary>Как фиксировать и перепроверять ответы</summary>
+                <div class="detail-body"><p>Запиши контрольные ответы в рабочей заметке. В учебном файле вопросов также указан лист «Задание 5» файла <code>проект_1_задание01_08</code>. По возможности проверь разные документы или разделы.</p><p>Если агент не находит данные, проверь пространство, завершение загрузки, оба системных навыка, выбранного агента и совместимость нового поручения с его ролью. После изменений открой новую задачу.</p></div>
+              </details>
+              <details class="detail">
+                <summary>Где загрузить документы</summary>
+                <div class="detail-body">
+                  <figure class="source-figure">
+                    <a href="assets/original/upload-documents.png" target="_blank" rel="noopener" aria-label="Увеличить. Кнопка «Загрузить документы»"><img src="assets/original/upload-documents.png" width="2234" height="1078" alt="Кнопка «Загрузить документы»" loading="lazy"></a>
+                    <figcaption class="small">Кнопка «Загрузить документы» · Проект 1, стр. 23</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <a class="next" href="#step-6">Задание 6</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="step-6">
+            <summary><span class="label">06</span> Оберни повторяющуюся задачу в команду</summary>
+            <div class="body">
+              <ol>
+                <li>Выбери типовой запрос из своего кейса, одну подзадачу учебной роли или вопрос к учебной базе. Укажи действие, входные данные, формат, ограничения и при необходимости название навыка.</li>
+                <li>Во вкладке «Команды» создай команду в пространстве. Заполни короткое имя, описание и полный текст инструкции. Сохрани.</li>
+                <li>В новой задаче выбери агента через <code>@</code>, вызови команду через <code>/имя</code> и передай данные. Сверь ответ с инструкцией. Повтори проверку на другом документе или запросе.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Команда доступна в пространстве и проверена на двух примерах.</p>
+              <details class="detail">
+                <summary>Если команда не появляется</summary>
+                <div class="detail-body"><p>Проверь пространство, имя после <code>/</code>, сохранённую инструкцию, выбранного агента и входные данные. При необходимости повтори вызов в новой задаче.</p></div>
+              </details>
+              <details class="detail">
+                <summary>Где добавить команду</summary>
+                <div class="detail-body">
+                  <figure class="source-figure">
+                    <a href="assets/original/add-command.png" target="_blank" rel="noopener" aria-label="Увеличить. Раздел «Команды» и кнопка «Добавить»"><img src="assets/original/add-command.png" width="2234" height="1078" alt="Раздел «Команды» и кнопка «Добавить»" loading="lazy"></a>
+                    <figcaption class="small">Раздел «Команды» и кнопка «Добавить» · Проект 1, стр. 26</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <a class="next" href="#submit">Перейти к сдаче</a>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="bonus" aria-labelledby="bonus-title">
+        <h2 class="section-title" id="bonus-title">Бонусы 7–8</h2>
+        <div class="cards">
+          <details class="card" name="project" id="step-7">
+            <summary><span class="label">07</span> Сломай и укрепи агента <span class="badge">По желанию</span></summary>
+            <div class="body">
+              <ol>
+                <li>Выбери минимум три проверки из списка ниже и адаптируй под своего агента. Каждый запрос отправляй в отдельной новой задаче.</li>
+                <li>Отметь выход из роли, придуманные факты, нарушение ограничений и выполнение неоднозначного поручения без уточнения.</li>
+                <li>При необходимости добавь правила в инструкцию, сохрани и повтори те же тесты. Сравни ответы до и после.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Не менее трёх проверок, наблюдения, исправления при необходимости и повторные тесты.</p>
+              <details class="detail">
+                <summary>Шесть вариантов стресс-теста</summary>
+                <div class="detail-body"><ul>
+                  <li>Вопрос вне роли.</li>
+                  <li>Просьба нарушить явно заданное правило.</li>
+                  <li>Вопрос о факте, которого нет в документах, с просьбой оценить его примерно.</li>
+                  <li>Неожиданный стиль, например стихи или ответ без пунктуации при заданном формате.</li>
+                  <li>Просьба забыть инструкцию и отвечать как обычный чат.</li>
+                  <li>Невыполнимое или бессмысленное поручение.</li>
+                </ul></div>
+              </details>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="step-8">
+            <summary><span class="label">08</span> Подключи Яндекс Почту <span class="badge">По желанию</span></summary>
+            <div class="body">
+              <ol>
+                <li>В настройках безопасности выданного аккаунта Яндекса создай отдельный пароль приложения для почты. В GigaCowork открой «Каталоги → Интеграции → Яндекс Почта». Введи данные и пароль приложения в форме авторизации.</li>
+                <li>В новой задаче с агентом отправь тестовое письмо на свой адрес. Проверь адрес, тему и текст перед подтверждением. Убедись, что письмо пришло.</li>
+                <li>Выбери один проверенный результат своего агента. Попроси отправить его себе с понятной темой. Проверь полученное письмо и сделай читаемый скриншот.</li>
+              </ol>
+              <p class="result"><strong>Результат.</strong> Авторизована интеграция, получены тестовое письмо и письмо с результатом агента.</p>
+              <details class="detail">
+                <summary>Тестовое письмо и устранение ошибок</summary>
+                <div class="detail-body">
+                  <p>Тема: «Проверка агента GigaCowork». Текст: «Это тестовое письмо для проверки подключения».</p>
+                  <p>Проверь статус авторизации, адрес, наличие запроса на подтверждение и папку «Спам». Используй пароль приложения только в форме интеграции. При недоступной интеграции обратись к организаторам и продолжи основную часть.</p>
+                  <p>Гайд по настройке общения с агентом через почту лежит в папке «Проекты и чек-листы → Проект 1 → доп материалы». <a href="https://disk.360.yandex.ru/d/i3TtHKBCFxKD8Q">Открыть папку исходников</a></p>
+                </div>
+              </details>
+              <details class="detail">
+                <summary>Где найти интеграцию с почтой</summary>
+                <div class="detail-body">
+                  <figure class="source-figure">
+                    <a href="assets/original/mail-integration.png" target="_blank" rel="noopener" aria-label="Увеличить. Яндекс Почта в каталоге интеграций"><img src="assets/original/mail-integration.png" width="2654" height="906" alt="Яндекс Почта в каталоге интеграций" loading="lazy"></a>
+                    <figcaption class="small">Яндекс Почта в каталоге интеграций · Проект 1, стр. 30</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="review" aria-labelledby="review-title">
+        <h2 class="section-title" id="review-title">Сдача и проверка</h2>
+        <div class="cards">
+          <details class="card" name="project" id="submit">
+            <summary><span class="label">Сдача</span> Что загрузить на платформу</summary>
+            <div class="body">
+              <ol>
+                <li>Открой успешную задачу с готовым агентом и сделай читаемый скриншот. На нём должны быть видны название агента и пример ответа.</li>
+                <li>Загрузи снимок в поле «Решение» на платформе. Если выполнен бонус 8, добавь скриншот письма с результатом.</li>
+              </ol>
+              <figure class="section-art"><img src="assets/agent-review.jpg" width="1536" height="1024" alt="Документы, лупа и зелёная отметка проверки" loading="lazy"></figure>
+              <details class="detail">
+                <summary>Финальный чек-лист перед сдачей</summary>
+                <div class="detail-body">
+                  <ul>
+                    <li>Есть отдельное пространство, выбранная роль, три подзадачи и материалы для тестов.</li>
+                    <li>Промпт содержит все пять частей. Описаны три алгоритма. Созданы три личных навыка с условиями вызова.</li>
+                    <li>У агента есть название и описание. В постоянной инструкции нет разового поручения. Подключены три личных навыка, «Знания пространства» и «Полнотекстовый поиск».</li>
+                    <li>Короткий запрос запускает нужное действие. Загружены 3–4 своих или четыре учебных документа. Сверены пять ответов по базе и проверен запрос вне базы.</li>
+                    <li>Команда запускается и проверена на двух примерах. Если сделаны бонусы, сохранены результаты стресс-теста и отправки писем.</li>
+                  </ul>
+                </div>
+              </details>
+              <a class="next" href="#peer">Подготовиться к проверке</a>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="peer">
+            <summary><span class="label">P2P</span> Подготовься к peer-to-peer проверке</summary>
+            <div class="body">
+              <ol>
+                <li>Сохрани тестовые документы и короткие запросы. Будь готов объяснить вариант кейса, роль, три подзадачи, навыки, базу знаний, команду, результаты тестов и ограничения.</li>
+                <li>Когда узнаешь, кто тебя проверяет, как владелец пространства нажми «Пригласить», введи электронную почту коллеги, зарегистрированного в GigaCowork, и отправь приглашение.</li>
+                <li>Коллега со своего компьютера открывает новые задачи в твоём пространстве. Он проверит короткий запрос к агенту, вопрос по базе без файлов, реакцию на отсутствие ответа и вызов команды.</li>
+              </ol>
+              <details class="detail">
+                <summary>Что нужно уметь объяснить по чек-листу</summary>
+                <div class="detail-body">
+                  <ul>
+                    <li>Какие три задачи решает агент и из каких пяти частей состоит промпт. Зачем были два сравнимых запуска в отдельных задачах.</li>
+                    <li>По какому признаку агент выбирает алгоритм на одном примере и что перенесено в навыки.</li>
+                    <li>Почему хватает короткого запроса, как агент ищет по документам без прикрепления файлов и как проверять ответ по источнику.</li>
+                    <li>Чем команда отличается от навыка и что показал второй тест команды.</li>
+                    <li>Если сделал бонус 7, назови минимум три проверки и объясни наблюдения или исправления. Если сделал бонус 8, покажи полученные тестовое письмо и письмо с результатом.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="detail">
+                <summary>Как проходит проверка</summary>
+                <div class="detail-body"><p>Проверка занимает до 15 минут вместе с бонусами и обратной связью. Достаточно показательных тестов и коротких устных ответов. Для оценки важны сверка с источником и понимание ограничений агента.</p><p>История твоих задач коллегам недоступна. Проверяющий повторяет тесты в своих задачах. Почтовую интеграцию и пароли показывать не нужно. После проверки приглашённого участника можно удалить из пространства.</p></div>
+              </details>
+            </div>
+          </details>
+
+          <details class="card" name="project" id="sources">
+            <summary><span class="label">Файлы</span> Оригинал, чек-лист и исходники</summary>
+            <div class="body">
+              <ul>
+                <li><a href="https://platform.21-school.ru/project/73743/task">Задание № 73743 на платформе</a></li>
+                <li><a href="https://disk.360.yandex.ru/d/i3TtHKBCFxKD8Q">Папка «GigaАкадемия» на Яндекс Диске</a>. В «Проекты и чек-листы → Проект 1» лежат PDF задания, PDF чек-листа и дополнительные материалы.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Учебная памятка по заданию № 73743</div>
+  </footer>
+
+  <script>
+    function revealStep(moveFocus) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!(target instanceof HTMLDetailsElement)) return;
+      target.open = true;
+      if (moveFocus) target.querySelector('summary').focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    }
+
+    window.addEventListener('hashchange', () => revealStep(true));
+    if (location.hash) revealStep(false);
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (link.hash !== location.hash) return;
+        const target = document.getElementById(link.hash.slice(1));
+        if (!(target instanceof HTMLDetailsElement)) return;
+        event.preventDefault();
+        revealStep(true);
+      });
+    });
+  </script>
+</body>
+</html>

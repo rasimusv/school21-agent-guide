@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>День 1. Искра · Помощник по заданию</title>
-  <meta name="description" content="Проект Школы 21 в Искре. Шесть заданий, два бонуса, учебные материалы и подготовка к проверке.">
+  <title>День 1. Искра и GigaCowork · Помощник по заданию</title>
+  <meta name="description" content="Проект Школы 21 в Искре и GigaCowork. Шесть заданий, два бонуса, учебные материалы и подготовка к проверке.">
   <meta name="theme-color" content="#1c2431">
   <link rel="icon" href="data:,">
   <style>
@@ -142,6 +142,11 @@
       .card > summary { padding-inline: 1rem; }
       .body { padding-inline: 1.1rem; }
     }
+    .platforms { display: flex; gap: .35rem; margin: .45rem 0 1rem; }
+    .platforms button { padding: .6rem 1rem; min-height: 44px; border: 1px solid #899aaa; border-radius: .5rem; background: transparent; color: white; font: inherit; font-weight: 650; }
+    .platforms button[aria-pressed="true"] { background: var(--mint); color: var(--navy); border-color: var(--mint); }
+    .platforms button:focus-visible { outline-color: var(--mint); }
+    html:not([data-platform="gigacowork"]) .cowork-only, html[data-platform="gigacowork"] .iskra-only { display: none; }
   </style>
 </head>
 <body>
@@ -150,17 +155,24 @@
     <div class="mast wrap">
       <div class="identity">Школа 21 <span class="context">/ ГигаАкадемия</span></div>
       <div class="mast-links">
-        <a href="iskra-zadanie.pdf" target="_blank" rel="noopener">Скачать PDF</a>
+        <a class="iskra-only" href="iskra-zadanie.pdf" target="_blank" rel="noopener">Скачать PDF</a>
+        <a class="cowork-only" href="gigacowork-zadanie.pdf" target="_blank" rel="noopener">PDF оригинала</a>
         <a href="https://platform.21-school.ru/project/73743/task" aria-label="Оригинал задания на платформе" target="_blank" rel="noopener">Оригинал<span class="mast-origin-platform"> на платформе</span></a>
       </div>
     </div>
     <div class="hero-inner wrap">
       <div class="hero-copy">
-        <p class="eyebrow">День 1 · Искра</p>
+        <p class="eyebrow" id="platform-title">День 1 · Выбери платформу</p>
+        <div class="platforms" role="group" aria-labelledby="platform-title">
+          <button type="button" data-choice="iskra" aria-pressed="true">Искра</button>
+          <button type="button" data-choice="gigacowork" aria-pressed="false">GigaCowork</button>
+        </div>
         <h1>Эффективный промптинг и создание ИИ-агента</h1>
         <p class="lead">Собери агента для одной рабочей роли. Научи его решать три связанные подзадачи, отвечать по документам и запускать повторяющуюся работу короткой командой.</p>
         <div class="hero-actions">
-          <a class="button" href="#before" target="_blank" rel="noopener">Начать проект</a>
+          <a class="button iskra-only" href="https://iskrabot.ru/" target="_blank" rel="noopener">Открыть Искру ↗</a>
+          <a class="button cowork-only" href="https://21-school.cowork.ru/" target="_blank" rel="noopener">Открыть GigaCowork ↗</a>
+          <a class="secondary-link" href="#before" target="_blank" rel="noopener">Начать проект</a>
           <a class="secondary-link" href="#submit" target="_blank" rel="noopener">Что сдавать</a>
         </div>
       </div>
@@ -186,7 +198,8 @@
             <summary><span class="label">До старта</span> Подготовь доступ и материалы</summary>
             <div class="body">
               <div class="core-actions"><ol>
-                  <li>Открой <a href="https://iskrabot.ru/" target="_blank" rel="noopener">Искработ.ру</a> и войди в аккаунт Искры.</li>
+                  <li class="iskra-only">Открой <a href="https://iskrabot.ru/" target="_blank" rel="noopener">Искработ.ру</a> и войди в аккаунт Искры.</li>
+                  <li class="cowork-only">Открой приглашение из почты Школы 21, зарегистрируйся и войди в <a href="https://21-school.cowork.ru/" target="_blank" rel="noopener">GigaCowork</a>. Если аккаунт уже есть, сразу переходи по ссылке.</li>
                   <li>Используй учебные материалы или обезличенные рабочие примеры, которые можно загружать в сервис.</li>
                 </ol></div>
 
@@ -204,10 +217,11 @@
       <h4>Что получится в конце</h4>
       <p>Один рабочий помощник для выбранной роли. Ему можно коротко поручить одну из трёх связанных задач, задать вопрос по подготовленным документам или запустить типовой сценарий через меню <code>/</code>.</p>
       <h4>Что подготовить</h4>
-      <ul><li>Для задания 1 достаточно одного учебного, публичного или своего файла, который можно загрузить в Искру.</li><li>В заданиях 2–4 можно использовать один и тот же файл для трёх разных задач.</li><li>Для задания 5 подойдёт и один документ из первого разбора.</li></ul>
-      <h4>Как работа устроена в Искре</h4>
+      <ul><li>Для задания 1 достаточно одного учебного, публичного или своего файла, который можно загрузить на платформу.</li><li>В заданиях 2–4 можно использовать один и тот же файл для трёх разных задач.</li><li>Для задания 5 подойдёт и один документ из первого разбора.</li></ul>
+      <div class="iskra-only"><h4>Как работа устроена в Искре</h4>
       <p>Личный чат — отдельная беседа для запроса и его файлов. Текстовый навык хранит инструкцию для повторяемой работы. «Память» позволяет один раз загрузить документы и использовать их в других чатах. Действия агента и их результаты проверяй по ответу, файлам и статусам в чате.</p>
-      <p><a href="https://iskrabot.ru/help/chat/" target="_blank" rel="noopener">Чат с ассистентом</a> · <a href="https://iskrabot.ru/help/agent/" target="_blank" rel="noopener">Режим агента в Искре</a></p>
+      <p><a href="https://iskrabot.ru/help/chat/" target="_blank" rel="noopener">Чат с ассистентом</a> · <a href="https://iskrabot.ru/help/agent/" target="_blank" rel="noopener">Режим агента в Искре</a></p></div>
+              <div class="cowork-only"><h4>Как работать в GigaCowork</h4><p>Открой доступное пространство. В разделе «Задачи» ты общаешься с моделью, в «Навыках» задаёшь алгоритмы, а в «Агентах» объединяешь их под одной ролью.</p></div>
                 </div>
               </details>
               <a class="next" href="#choice" target="_blank" rel="noopener">Выбрать вариант</a>
@@ -296,28 +310,36 @@
           </details>
 
           <details class="card" name="project" id="start">
-            <summary><span class="label">Старт</span> Познакомься с Искрой</summary>
+            <summary><span class="label">Старт</span> Познакомься с платформой</summary>
             <div class="body">
               <div class="core-actions">
                 <ol>
-                  <li>Открой <a href="https://iskrabot.ru/" target="_blank" rel="noopener">Искру</a> и начни личный чат.</li>
+                  <li class="iskra-only">Открой <a href="https://iskrabot.ru/" target="_blank" rel="noopener">Искру</a> и начни личный чат.</li>
+                  <li class="cowork-only">Открой <a href="https://21-school.cowork.ru/" target="_blank" rel="noopener">GigaCowork</a> и выбери «Задачи» → «Новая задача».</li>
                   <li>Скопируй запрос из блока ниже, вставь в поле сообщения и отправь.</li>
                   <li>Выбери из ответа возможности, которые пригодятся для твоей задачи.</li>
                 </ol>
               </div>
-              <p class="result"><strong>Результат.</strong> У тебя есть доступ к чату и представление о том, какие задачи можно поручить Искре.</p>
+              <p class="result"><strong>Результат.</strong> У тебя есть доступ к чату и представление о том, какие задачи можно поручить помощнику.</p>
 
 
               <details class="detail original-text full-guide">
                 <summary>Стартовый запрос для чата</summary>
                 <div class="detail-body">
       <h4>Стартовый промпт</h4>
-      <pre class="template">Я впервые работаю в Искре. Кратко расскажи, чем ты можешь помочь в рабочих задачах. Приведи по одному примеру работы с текстом, файлами, поиском информации, навыками и подключениями. Сначала только объясни возможности.</pre>
+      <pre class="template">Я впервые работаю на этой платформе. Кратко расскажи, чем ты можешь помочь в рабочих задачах. Приведи по одному примеру работы с текстом, файлами, поиском информации, навыками и подключениями. Сначала только объясни возможности.</pre>
       <h4>Как проверить ответ</h4>
-      <p>Посмотри, какие действия есть в твоём аккаунте. Проверь меню чатов, добавление файлов, разделы «Навыки» и «Память». Выбери, какую возможность ты попробуешь в своём кейсе. Если ты ещё выбираешь кейс, открой <a href="https://disk.360.yandex.ru/d/M-t_uTEGgh1dGw" target="_blank" rel="noopener">Кейсы для заданий 1–3</a> и посмотри, для каких сценариев уже есть материалы.</p>
-      <p><a href="https://iskrabot.ru/help/getting-started/" target="_blank" rel="noopener">Начало работы в Искре</a></p>
+      <p class="iskra-only">Посмотри, какие действия есть в твоём аккаунте. Проверь меню чатов, добавление файлов, разделы «Навыки» и «Память». Выбери, какую возможность ты попробуешь в своём кейсе. Если ты ещё выбираешь кейс, открой <a href="https://disk.360.yandex.ru/d/M-t_uTEGgh1dGw" target="_blank" rel="noopener">Кейсы для заданий 1–3</a> и посмотри, для каких сценариев уже есть материалы.</p>
+                  <p class="cowork-only">Посмотри, где в меню находятся задачи, навыки, агенты и документы.</p>
+      <p class="iskra-only"><a href="https://iskrabot.ru/help/getting-started/" target="_blank" rel="noopener">Начало работы в Искре</a></p>
+                  <p class="cowork-only"><a href="gigacowork.html#start" target="_blank" rel="noopener">Подробности первого входа</a></p>
                 </div>
               </details>
+              <details class="detail cowork-only"><summary>Скриншоты GigaCowork</summary><div class="detail-body">
+<figure class="source-figure">
+                    <a href="assets/original/login.png" target="_blank" rel="noopener" aria-label="Увеличить. Форма входа в GigaCowork"><img src="assets/original/login.png" width="1874" height="813" alt="Форма входа в GigaCowork" loading="lazy"></a>
+                    <figcaption class="small">Форма входа в GigaCowork · Проект 1, стр. 7</figcaption>
+                  </figure></div></details>
               <a class="next" href="#step-1" target="_blank" rel="noopener">Задание 1</a>
             </div>
           </details>
@@ -333,7 +355,8 @@
               <div class="core-actions">
                 <ol>
                   <li>Возьми свой файл, протокол из <a href="#choice" target="_blank" rel="noopener">придуманного кейса</a> или скачай «Кейс_КП.md.docx» из <a href="https://disk.360.yandex.ru/d/M-t_uTEGgh1dGw" target="_blank" rel="noopener">папки с кейсами</a>.</li>
-                  <li>Открой <a href="https://iskrabot.ru/" target="_blank" rel="noopener">Искру</a>. В личном чате прикрепи файл к сообщению, вставь свой вопрос или пример ниже и отправь.</li>
+                  <li class="iskra-only">Открой <a href="https://iskrabot.ru/" target="_blank" rel="noopener">Искру</a>. В личном чате прикрепи файл к сообщению, вставь свой вопрос или пример ниже и отправь.</li>
+                  <li class="cowork-only">В <a href="https://21-school.cowork.ru/" target="_blank" rel="noopener">GigaCowork</a> открой «Задачи» → «Новая задача». Прикрепи документ, вставь свой вопрос или пример ниже и отправь.</li>
                   <li>Прочитай ответ и сверь один вывод с документом.</li>
                 </ol>
               </div>
@@ -350,8 +373,8 @@
                   </ul>
                 </div>
               </details>
-              <details class="detail geekwork-only">
-                <summary>Только для Geekwork / GigaCowork · создать пространство (по желанию)</summary>
+              <details class="detail cowork-only">
+                <summary>Как создать своё пространство (по желанию)</summary>
                 <div class="detail-body"><p>Если ты проходишь обучение в GigaCowork и хочешь собрать материалы отдельно, открой меню и выбери «Создать новое пространство». Дай ему имя по своему кейсу и открой его.</p>
 
                   <figure class="source-figure">
@@ -380,7 +403,7 @@
                   <li>В конце сообщения попроси выполнить одну задачу по приложенному документу и отправь запрос.</li>
                 </ol>
               </div>
-              <p class="result"><strong>Результат.</strong> Искра выбрала нужный порядок действий и выдала ответ в заданном формате.</p>
+              <p class="result"><strong>Результат.</strong> Помощник выбрал нужный порядок действий и выдал ответ в заданном формате.</p>
 
               <details class="detail">
                 <summary>Готовый пример для своего кейса</summary>
@@ -414,7 +437,7 @@
                   3. Проверь сроки поставки и условия оплаты.
                   4. Выдели расходы, которые нужно уточнить.
                   Покажи условия в таблице, а вопросы поставщику вынеси под неё.</pre>
-                  <p>Для остальных задач подбери свои признаки. Например, при сравнении кандидата с вакансией нужны оба документа. Если подходят сразу два алгоритма, попроси Искру сначала уточнить цель.</p>
+                  <p>Для остальных задач подбери свои признаки. Например, при сравнении кандидата с вакансией нужны оба документа. Если подходят сразу два алгоритма, попроси помощника сначала уточнить цель.</p>
                 </div>
               </details>
               <a class="next" href="#step-3" target="_blank" rel="noopener">Задание 3</a>
@@ -424,17 +447,22 @@
           <details class="card" name="project" id="step-3">
             <summary><span class="label">03</span> Преврати алгоритмы в навыки</summary>
             <div class="body">
-              <div class="core-actions">
+              <div class="iskra-only"><div class="core-actions">
                 <ol>
                   <li>В чате из задания 2 отправь сообщение «Создай по одному личному текстовому навыку для каждого из трёх алгоритмов выше».</li>
                   <li>В предложенных формах проверь названия и инструкции. Нажми «Создать» для каждого навыка.</li>
                   <li>В новом чате набери <code>/</code>, выбери один навык и прикрепи знакомый файл. Например, выбери «План встречи» и приложи протокол.</li>
                 </ol>
-              </div>
+              </div></div>
+              <div class="cowork-only"><div class="core-actions"><ol>
+                <li>Открой «Навыки» → «Добавить навык» → «Написать инструкцию навыка».</li>
+                <li>Для каждого алгоритма из задания 2 укажи название. В «Когда применять» вставь условие, в «Инструкции» — шаги и формат ответа.</li>
+                <li>В новой задаче приложи файл и попроси применить один из навыков по названию.</li>
+              </ol></div></div>
               <p class="result"><strong>Результат.</strong> Навык выполняет задачу без длинного промпта.</p>
 
 
-              <details class="detail original-text full-guide">
+              <div class="iskra-only"><details class="detail original-text full-guide">
                 <summary>Как создать навык и проверить его статус</summary>
                 <div class="detail-body">
       <h4>Создание навыка из чата</h4>
@@ -446,7 +474,17 @@
       <p>Для пробы вставь один алгоритм из задания 2 прямо в чат и приложи подходящий файл.</p>
       <p><a href="https://iskrabot.ru/help/embedded-skills/" target="_blank" rel="noopener">Навыки в Искре</a></p>
                 </div>
-              </details>
+              </details></div>
+              <div class="cowork-only"><details class="detail"><summary>Пример заполнения навыка</summary><div class="detail-body"><p>Название — «План встречи». Условие — «Когда пользователь просит составить план по протоколу». В инструкцию вставь алгоритм из задания 2 вместе с требованием выдать таблицу.</p></div></details></div>
+              <details class="detail cowork-only"><summary>Скриншоты GigaCowork</summary><div class="detail-body">
+<figure class="source-figure">
+                    <a href="assets/original/skills-navigation.png" target="_blank" rel="noopener" aria-label="Увеличить. Раздел «Навыки» в боковом меню"><img src="assets/original/skills-navigation.png" width="2000" height="1066" alt="Раздел «Навыки» в боковом меню" loading="lazy"></a>
+                    <figcaption class="small">Раздел «Навыки» в боковом меню · Проект 1, стр. 17</figcaption>
+                  </figure>
+<figure class="source-figure">
+                    <a href="assets/original/skill-form.png" target="_blank" rel="noopener" aria-label="Увеличить. Поля нового навыка"><img src="assets/original/skill-form.png" width="1590" height="691" alt="Поля нового навыка" loading="lazy"></a>
+                    <figcaption class="small">Поля нового навыка · Проект 1, стр. 17</figcaption>
+                  </figure></div></details>
               <a class="next" href="#step-4" target="_blank" rel="noopener">Задание 4</a>
             </div>
           </details>
@@ -454,16 +492,21 @@
           <details class="card" name="project" id="step-4">
             <summary><span class="label">04</span> Дай помощнику роль</summary>
             <div class="body">
-              <div class="core-actions">
+              <div class="iskra-only"><div class="core-actions">
                 <ol>
                   <li>Возьми роль из задания 2 и названия из «Навыки» → «Мои навыки». Подставь их в шаблон ниже и отправь его в чат Искры.</li>
                   <li>Подтверди создание навыка роли. В новом чате набери <code>/</code>, выбери роль, приложи свой файл и задай короткий вопрос. Например, «У каких поручений нет ответственного?»</li>
                 </ol>
-              </div>
+              </div></div>
+              <div class="cowork-only"><div class="core-actions"><ol>
+                <li>В «Агентах» создай агента. Укажи название и описание. В поле «Инструкция» вставь роль и правила из задания 2.</li>
+                <li>Подключи три навыка из задания 3, «Знания пространства» и «Полнотекстовый поиск». Сохрани агента.</li>
+                <li>В новой задаче введи <code>@</code>, выбери агента и прикрепи файл. Спроси, например, «У каких поручений нет ответственного?»</li>
+              </ol></div></div>
               <p class="result"><strong>Результат.</strong> Помощник сам определяет подходящую задачу по запросу и документу.</p>
               <figure class="section-art"><img src="assets/agent-assembly.jpg" width="1536" height="1024" alt="Три зелёных модуля собираются вокруг центрального блока" loading="lazy"></figure>
 
-              <details class="detail original-text full-guide">
+              <div class="iskra-only"><details class="detail original-text full-guide">
                 <summary>Шаблон роли и выбор навыка</summary>
                 <div class="detail-body">
       <h4>Как собрать роль</h4>
@@ -475,7 +518,8 @@
       <p>Если ответ слишком общий, уточни в инструкции роли, как распознать нужную задачу и в каком виде дать результат.</p>
       <p><a href="https://iskrabot.ru/help/agent/" target="_blank" rel="noopener">Режим агента в Искре</a> · <a href="https://iskrabot.ru/help/embedded-skills/" target="_blank" rel="noopener">Навыки в Искре</a></p>
                 </div>
-              </details>
+              </details></div>
+              <div class="cowork-only"><details class="detail"><summary>Пример постоянной инструкции</summary><div class="detail-body"><pre class="template">Ты помогаешь организовать мастер-класс. По запросу выбери подходящий навык — составление плана, проверку поручений или подготовку письма. Если цель неясна, уточни её. Опирайся на данные из документов.</pre></div></details></div>
               <a class="next" href="#step-5" target="_blank" rel="noopener">Задание 5</a>
             </div>
           </details>
@@ -485,18 +529,20 @@
             <div class="body">
               <div class="core-actions">
                 <ol>
-                  <li>В «Памяти» Искры создай папку и загрузи в неё свой файл из задания 1 или документ из <a href="https://disk.360.yandex.ru/d/NRNHdA3cF3esAQ" target="_blank" rel="noopener">учебной базы</a>.</li>
-                  <li>В новом чате набери <code>@</code>, введи имя папки и выбери её из списка.</li>
+                  <li class="iskra-only">В «Памяти» Искры создай папку и загрузи в неё свой файл из задания 1 или документ из <a href="https://disk.360.yandex.ru/d/NRNHdA3cF3esAQ" target="_blank" rel="noopener">учебной базы</a>.</li>
+                  <li class="cowork-only">Открой «Документы» → «Загрузить документы». Выбери свой файл из задания 1 или документ из <a href="https://disk.360.yandex.ru/d/NRNHdA3cF3esAQ" target="_blank" rel="noopener">учебной базы</a>.</li>
+                  <li class="iskra-only">В новом чате набери <code>@</code>, введи имя папки и выбери её из списка.</li>
+                  <li class="cowork-only">Дождись загрузки. В новой задаче выбери агента через <code>@</code>. Оставь поле вложений пустым.</li>
                   <li>В поле сообщения напиши вопрос к своему файлу или вставь один подходящий вопрос из <a href="https://disk.360.yandex.ru/i/PKOocPk_rxyAqQ" target="_blank" rel="noopener">файла с вопросами</a>. Попроси назвать источник и сверь ответ с ним.</li>
                 </ol>
               </div>
-              <p class="result"><strong>Результат.</strong> Ты нашёл в документе фрагмент, на который ссылается Искра.</p>
+              <p class="result"><strong>Результат.</strong> Ты нашёл в документе фрагмент, на который ссылается помощник.</p>
 
               <details class="detail">
                 <summary>Учебные документы на выбор</summary>
                 <div class="detail-body"><ul><li>Регламент внутренних процессов.</li><li>Справочник отделов и сервисов.</li><li>Политика компенсаций и льгот.</li><li>Лимиты командировочных расходов.</li></ul></div>
               </details>
-              <details class="detail original-text full-guide">
+              <div class="iskra-only"><details class="detail original-text full-guide">
                 <summary>Как подключить папку и проверить источник</summary>
                 <div class="detail-body">
       <h4>Как выбрать вопрос</h4>
@@ -509,7 +555,13 @@
       <p>По желанию попробуй остальные вопросы из подборки или спроси о факте, которого в документах нет. В таком случае помощник должен прямо сказать, что сведений недостаточно. Если Искра не находит документ, проверь имя и режим папки, завершение загрузки и обработку файлов для поиска. Затем повтори проверку в новом чате.</p>
       <p><a href="https://iskrabot.ru/help/memory/" target="_blank" rel="noopener">Память в Искре</a> · <a href="https://iskrabot.ru/help/chat/" target="_blank" rel="noopener">Чат с ассистентом</a></p>
                 </div>
-              </details>
+              </details></div>
+              <div class="cowork-only"><details class="detail"><summary>Как проверить источник</summary><div class="detail-body"><p>Добавь к инструкции агента правило «Ищи ответ в документах пространства, укажи файл и раздел. Если сведений нет, сообщи об этом». Для протокола спроси, к какому числу Игорь готовит программу. В учебном примере это 12 апреля.</p></div></details></div>
+              <details class="detail cowork-only"><summary>Скриншоты GigaCowork</summary><div class="detail-body">
+<figure class="source-figure">
+                    <a href="assets/original/upload-documents.png" target="_blank" rel="noopener" aria-label="Увеличить. Кнопка «Загрузить документы»"><img src="assets/original/upload-documents.png" width="2234" height="1078" alt="Кнопка «Загрузить документы»" loading="lazy"></a>
+                    <figcaption class="small">Кнопка «Загрузить документы» · Проект 1, стр. 23</figcaption>
+                  </figure></div></details>
               <a class="next" href="#step-6" target="_blank" rel="noopener">Задание 6</a>
             </div>
           </details>
@@ -517,12 +569,16 @@
           <details class="card" name="project" id="step-6">
             <summary><span class="label">06</span> Запусти задачу одной командой</summary>
             <div class="body">
-              <div class="core-actions">
+              <div class="iskra-only"><div class="core-actions">
                 <ol>
                   <li>Открой «Навыки» → «Мои навыки» и выбери навык из задания 3, например «План встречи». На странице навыка включи «По команде».</li>
                   <li>В поле сообщения нового чата набери <code>/</code> и выбери этот навык. Приложи свой документ или вставь текст нового примера и отправь.</li>
                 </ol>
-              </div>
+              </div></div>
+              <div class="cowork-only"><div class="core-actions"><ol>
+                <li>Открой «Команды» → «Добавить». Дай команде короткое имя и описание. В инструкцию вставь типовой запрос из задания 4 и укажи нужный навык.</li>
+                <li>В новой задаче выбери агента через <code>@</code>, введи <code>/</code> и выбери команду. Вставь текст примера или прикрепи свой документ и отправь.</li>
+              </ol></div></div>
               <p class="result"><strong>Результат.</strong> Одной командой ты запускаешь готовый алгоритм для нового документа.</p>
 
 
@@ -532,7 +588,7 @@
                   <pre class="template">На встрече решили, что Лена проверит оборудование до 17 апреля, а Игорь распечатает программу до 16 апреля. Составь план по датам.</pre>
                 </div>
               </details>
-              <details class="detail original-text full-guide">
+              <div class="iskra-only"><details class="detail original-text full-guide">
                 <summary>Пример команды и настройка запуска</summary>
                 <div class="detail-body">
       <h4>Что должно быть в команде</h4>
@@ -542,7 +598,13 @@
       <p>Проверь статус навыка и режим запуска. Если навыки недоступны, вставь готовый текст команды в чат вместе с документом.</p>
       <p><a href="https://iskrabot.ru/help/embedded-skills/" target="_blank" rel="noopener">Навыки в Искре</a></p>
                 </div>
-              </details>
+              </details></div>
+              <div class="cowork-only"><details class="detail"><summary>Пример команды</summary><div class="detail-body"><p>Имя — <code>plan</code>. Описание — «План по протоколу». В поле инструкции вставь текст ниже.</p><pre class="template">Примени навык «План встречи» к протоколу. Выведи таблицу поручений с исполнителями и сроками.</pre></div></details></div>
+              <details class="detail cowork-only"><summary>Скриншоты GigaCowork</summary><div class="detail-body">
+<figure class="source-figure">
+                    <a href="assets/original/add-command.png" target="_blank" rel="noopener" aria-label="Увеличить. Раздел «Команды» и кнопка «Добавить»"><img src="assets/original/add-command.png" width="2234" height="1078" alt="Раздел «Команды» и кнопка «Добавить»" loading="lazy"></a>
+                    <figcaption class="small">Раздел «Команды» и кнопка «Добавить» · Проект 1, стр. 26</figcaption>
+                  </figure></div></details>
               <a class="next" href="#step-7" target="_blank" rel="noopener">Бонус 7</a>
               <a class="next" href="#submit" target="_blank" rel="noopener">Собрать результаты без бонусов</a>
             </div>
@@ -558,7 +620,8 @@
             <div class="body">
               <div class="core-actions">
                 <ol>
-                  <li>В новом чате выбери роль из задания 4 через <code>/</code> и приложи документ из задания 1.</li>
+                  <li class="iskra-only">В новом чате выбери роль из задания 4 через <code>/</code> и приложи документ из задания 1.</li>
+                  <li class="cowork-only">В новой задаче выбери агента из задания 4 через <code>@</code> и приложи документ из задания 1.</li>
                   <li>Спроси о факте, которого в файле нет. Например, для протокола напиши «Сколько стоит аренда зала?» Если помощник придумал сумму, уточни правило в инструкции роли.</li>
                 </ol>
               </div>
@@ -584,7 +647,8 @@
             <div class="body">
               <div class="core-actions">
                 <ol>
-                  <li>В «Навыках» Искры найди «Почта». Если навык доступен, открой его настройки и подключи свой ящик.</li>
+                  <li class="iskra-only">В «Навыках» Искры найди «Почта». Если навык доступен, открой его настройки и подключи свой ящик.</li>
+                  <li class="cowork-only">Открой «Интеграции» → «Яндекс Почта» и подключи свой ящик в форме авторизации.</li>
                   <li>Вернись в чат с удачным ответом. Вставь в поле сообщения запрос из блока «Настройка почты и пример запроса», заменив адрес на свой. Проверь адрес, тему и текст перед подтверждением отправки.</li>
                   <li>Открой «Входящие» в почте и проверь полученное письмо.</li>
                 </ol>
@@ -596,12 +660,18 @@
                 <summary>Настройка почты и пример запроса</summary>
                 <div class="detail-body">
       <h4>Настройка подключения</h4>
-      <p>Открой навык «Почта» в каталоге и перейди к настройке подключения. Искра поддерживает IMAP и SMTP, в справке есть параметры для Яндекса. Если сервис требует пароль приложения, вводи его в форме подключения. Сохрани режим отправки с подтверждением. <a href="https://iskrabot.ru/help/mailbox-skill/" target="_blank" rel="noopener">Настройка навыка «Почта»</a></p>
+      <p class="iskra-only">Открой навык «Почта» в каталоге и перейди к настройке подключения. Искра поддерживает IMAP и SMTP, в справке есть параметры для Яндекса. Если сервис требует пароль приложения, вводи его в форме подключения. Сохрани режим отправки с подтверждением. <a href="https://iskrabot.ru/help/mailbox-skill/" target="_blank" rel="noopener">Настройка навыка «Почта»</a></p>
+                  <p class="cowork-only">Введи пароль приложения в форме подключения Яндекс Почты. Подробный гайд лежит в папке «Проекты и чек-листы → Проект 1 → доп материалы». <a href="https://disk.360.yandex.ru/d/i3TtHKBCFxKD8Q" target="_blank" rel="noopener">Открыть материалы</a></p>
       <h4>Пример запроса</h4>
       <pre class="template">Подготовь письмо на мой адрес &lt;адрес&gt; с темой «Разбор документа». Вставь в него выводы из последнего ответа. Покажи мне письмо перед отправкой.</pre>
       <p>Если письмо не дошло, проверь адрес, папку «Спам», статус интеграции и запрос подтверждения в чате. Если навык недоступен, переходи к сдаче.</p>
                 </div>
               </details>
+              <details class="detail cowork-only"><summary>Скриншоты GigaCowork</summary><div class="detail-body">
+<figure class="source-figure">
+                    <a href="assets/original/mail-integration.png" target="_blank" rel="noopener" aria-label="Увеличить. Яндекс Почта в каталоге интеграций"><img src="assets/original/mail-integration.png" width="2654" height="906" alt="Яндекс Почта в каталоге интеграций" loading="lazy"></a>
+                    <figcaption class="small">Яндекс Почта в каталоге интеграций · Проект 1, стр. 30</figcaption>
+                  </figure></div></details>
               <a class="next" href="#submit" target="_blank" rel="noopener">Что сдавать</a>
             </div>
           </details>
@@ -615,7 +685,7 @@
             <summary><span class="label">Сдача</span> Собери результаты перед peer-to-peer проверкой</summary>
             <div class="body">
               <div class="core-actions"><ol>
-                  <li>Перед проверкой найди в истории чатов первый разбор и удачный запуск помощника. Сделай скриншот запуска, на котором видны роль или навык, запрос и ответ.</li>
+                  <li>Перед проверкой найди в истории диалогов первый разбор и удачный запуск помощника. Сделай скриншот запуска, на котором видны имя агента или навык, запрос и ответ.</li>
                   <li>Открой инструкцию роли, три алгоритма и примеры проверок. Подбери короткий запрос и файл своего или учебного кейса для проверки.</li>
                   <li>Если сдаёшь проект на платформе Школы 21, прикрепи скриншот запуска в поле «Решение». Если выполнил бонус 8, добавь скриншот полученного письма. <a href="https://platform.21-school.ru/project/73743/task" target="_blank" rel="noopener">Задание № 73743</a></li>
                 </ol></div>
@@ -627,7 +697,7 @@
                 <div class="detail-body">
                   <ul>
                     <li>Первый разбор и документ, с которым ты сверил вывод.</li>
-                    <li>Роль помощника, три алгоритма и пример запуска навыка через <code>/</code>.</li>
+                    <li>Роль помощника, три алгоритма и пример запуска команды через <code>/</code>.</li>
                     <li>Ответ по базе знаний и фрагмент документа, который его подтверждает.</li>
                     <li>Если делал бонусы, открой пример сложного запроса или полученное письмо. Для скриншота письма скрой личные адреса.</li>
                   </ul>
@@ -648,7 +718,7 @@
 
 
               <details class="detail original-text full-guide">
-                <summary>Чек-лист проверяющего для Искры</summary>
+                <summary>Чек-лист проверяющего</summary>
                 <div class="detail-body">
       <h4>Что показать за 15 минут</h4>
       <ul>
@@ -658,7 +728,8 @@
         <li>Где в документе есть подтверждение ответа из базы знаний?</li>
         <li>Если выполнял бонусы, покажи реакцию на сложный запрос или письмо с результатом.</li>
       </ul>
-      <p>Чаты и файлы для проверки должны содержать учебные или обезличенные данные. Если отправляешь публичную ссылку на беседу, проверь её содержимое: получатель ссылки может открыть снимок беседы и приложения. <a href="https://iskrabot.ru/help/chat/" target="_blank" rel="noopener">Чат с ассистентом</a></p>
+      <p class="iskra-only">Чаты и файлы для проверки должны содержать учебные или обезличенные данные. Если отправляешь публичную ссылку на беседу, проверь её содержимое: получатель ссылки может открыть снимок беседы и приложения. <a href="https://iskrabot.ru/help/chat/" target="_blank" rel="noopener">Чат с ассистентом</a></p>
+                  <p class="cowork-only">Если ты владелец пространства, нажми «Пригласить» и введи почту коллеги из GigaCowork. Коллега сможет открыть свою задачу и выбрать твоего агента. Передай ему тестовый файл и запрос.</p>
       <p><a href="gigacowork.html#peer" target="_blank" rel="noopener">Исходный чек-лист GigaCowork</a></p>
                 </div>
               </details>
@@ -672,7 +743,7 @@
               <div class="core-actions"><ul>
       <li><a href="https://disk.360.yandex.ru/d/i3TtHKBCFxKD8Q" target="_blank" rel="noopener">Исходная папка «ГигаАкадемия»</a>. PDF задания и исходный чек-лист лежат в «Проекты и чек-листы → Проект 1».</li>
       <li><a href="https://disk.360.yandex.ru/i/KUEVG_vm0O50BQ" target="_blank" rel="noopener">Роли и подзадачи</a> · <a href="https://disk.360.yandex.ru/d/M-t_uTEGgh1dGw" target="_blank" rel="noopener">Кейсы для заданий 1–3</a> · <a href="https://disk.360.yandex.ru/d/NRNHdA3cF3esAQ" target="_blank" rel="noopener">Учебная база знаний</a> · <a href="https://disk.360.yandex.ru/i/PKOocPk_rxyAqQ" target="_blank" rel="noopener">Вопросы для задания 5</a></li>
-      <li><a href="https://iskrabot.ru/help/" target="_blank" rel="noopener">Официальная справка Искры</a></li>
+      <li><a href="https://iskrabot.ru/help/" target="_blank" rel="noopener">Официальная справка Искры</a> · <a href="https://21-school.cowork.ru/" target="_blank" rel="noopener">GigaCowork</a></li>
       <li><a href="gigacowork.html" target="_blank" rel="noopener">Исходный маршрут GigaCowork со всеми иллюстрациями</a> · <a href="gigacowork-zadanie.pdf" target="_blank" rel="noopener">PDF маршрута GigaCowork</a></li>
       </ul></div>
 
@@ -687,10 +758,28 @@
   </main>
 
   <footer>
-    <div class="wrap">Адаптация задания № 73743 для Искры</div>
+    <div class="wrap">Адаптация задания № 73743 для Искры и GigaCowork</div>
   </footer>
 
   <script>
+    function selectPlatform(platform) {
+      document.documentElement.dataset.platform = platform;
+      document.querySelectorAll('[data-choice]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.choice === platform));
+      });
+      const url = new URL(location.href);
+      if (platform === 'gigacowork') url.searchParams.set('platform', platform);
+      else url.searchParams.delete('platform');
+      history.replaceState(null, '', url);
+    }
+
+    document.querySelectorAll('[data-choice]').forEach(button => {
+      button.addEventListener('click', () => selectPlatform(button.dataset.choice));
+    });
+    if (new URLSearchParams(location.search).get('platform') === 'gigacowork') {
+      selectPlatform('gigacowork');
+    }
+
     function revealStep(moveFocus) {
       const target = document.getElementById(location.hash.slice(1));
       if (!(target instanceof HTMLDetailsElement)) return;
